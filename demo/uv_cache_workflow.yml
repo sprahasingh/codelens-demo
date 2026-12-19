@@ -1,0 +1,17 @@
+name: uv cache retrieval demo
+
+on:
+  pull_request:
+
+jobs:
+  inspect-cache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.30"
+          cache-suffix: dev-all
+      - name: Show uv version
+        run: uv --version
