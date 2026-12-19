@@ -18,8 +18,8 @@ class APIClient:
     def __init__(self, base_url: str, timeout: float = 5.0):
         self.base_url = base_url
         self.timeout = timeout
-        self._transport = httpx.AsyncHTTPTransport(retries=1)
-        self._client = httpx.AsyncClient(
+        self._transport = http.AsyncHTTPTransport(retries=1)
+        self._client = http.AsyncClient(
             base_url=base_url,
             timeout=timeout,
             transport=self._transport
@@ -30,7 +30,7 @@ class APIClient:
             response = await self._client.get(path, params=params)
             response.raise_for_status()
             return response.json()
-        except httpx.HTTPStatusError as e:
+        except http.HTTPStatusError as e:
             raise e
 
     async def post(self, path: str, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -38,7 +38,7 @@ class APIClient:
             response = await self._client.post(path, json=data)
             response.raise_for_status()
             return response.json()
-        except httpx.HTTPStatusError as e:
+        except http.HTTPStatusError as e:
             raise e
 
     async def close(self) -> None:
@@ -59,7 +59,7 @@ class APIClient:
             response = await self._client.delete(f"/users/{user_id}")
             response.raise_for_status()
             return response.json()
-        except httpx.HTTPStatusError as e:
+        except http.HTTPStatusError as e:
             raise
 
     async def update_user(self, user_id: int, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -67,7 +67,7 @@ class APIClient:
             response = await self._client.patch(f"/users/{user_id}", json=data)
             response.raise_for_status()
             return response.json()
-        except httpx.HTTPStatusError as e:
+        except http.HTTPStatusError as e:
             raise
 
     async def patch_user(self, user_id: int, data: Dict[str, Any]) -> Dict[str, Any]:
@@ -75,7 +75,7 @@ class APIClient:
             response = await self._client.patch(f"/users/{user_id}", json=data)
             response.raise_for_status()
             return response.json()
-        except httpx.HTTPStatusError as e:
+        except http.HTTPStatusError as e:
             raise e
 
     async def bulk_delete(self, user_ids: List[int]) -> Dict[str, Any]:
